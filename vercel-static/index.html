@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modelo Oculto de Markov - NPL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Actividad NPL</p>
+            <h1>Modelo Oculto de Markov</h1>
+        </div>
+        <span class="badge">HTML + CSS + JavaScript</span>
+    </header>
+
+    <main class="layout">
+        <section class="panel runner">
+            <div>
+                <h2>Ejecutar modelo</h2>
+                <p>Escribe una frase completa. El modelo interpreta variaciones como "mal", "feliz", "fatal" o "me siento bien" y las relaciona con sus categorias internas.</p>
+            </div>
+
+            <form id="analysisForm" class="form">
+                <label for="phrase">Frase de entrada</label>
+                <textarea id="phrase" name="phrase" rows="3">hola me siento malo y quiero matar a mas de uno</textarea>
+                <button type="submit">Analizar secuencia</button>
+            </form>
+
+            <div class="chips" aria-label="Observaciones internas">
+                <span>excelente</span>
+                <span>bueno</span>
+                <span>normal</span>
+                <span>malo</span>
+                <span>terrible</span>
+            </div>
+
+            <div class="result">
+                <h3>Resultado</h3>
+
+                <div id="ignoredWords" class="notice hidden"></div>
+                <div id="sequence" class="sequence"></div>
+                <p id="pathProbability" class="probability"></p>
+
+                <div id="messageSummary" class="summary hidden">
+                    <h3>Estado general del mensaje</h3>
+                    <p id="summaryText"></p>
+                    <div id="stateBars" class="bars"></div>
+                </div>
+
+                <div id="conductCard" class="conduct"></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Atributos y metodos</h2>
+            <div class="grid">
+                <article>
+                    <h3>Atributos</h3>
+                    <ul>
+                        <li>Estados ocultos: Positivo, Neutral, Negativo.</li>
+                        <li>Observaciones: palabras como excelente, normal o terrible.</li>
+                        <li>Probabilidades iniciales, de transicion y de emision.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>Metodos</h3>
+                    <ul>
+                        <li><strong>viterbi()</strong>: calcula la ruta oculta mas probable.</li>
+                        <li><strong>stateProbabilities()</strong>: calcula el estado general del mensaje.</li>
+                        <li><strong>analyzeConduct()</strong>: clasifica senales conductuales del texto.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel diagram">
+            <h2>Diagrama UML</h2>
+            <div class="uml">
+                <div class="uml-class">
+                    <h3>HiddenMarkovModel</h3>
+                    <p>- states<br>- observations<br>- initialProb<br>- transitionProb<br>- emissionProb</p>
+                    <p>+ viterbi(sequence)<br>+ stateProbabilities(sequence)<br>- emission(state, observation)</p>
+                </div>
+                <div class="arrow">usa</div>
+                <div class="uml-class">
+                    <h3>Controlador JS</h3>
+                    <p>- phrase<br>- interpretedWords<br>- ignoredWords</p>
+                    <p>+ interpretPhrase(text)<br>+ analyzeConduct(text)</p>
+                </div>
+                <div class="arrow">muestra</div>
+                <div class="uml-class">
+                    <h3>Interfaz Web</h3>
+                    <p>- formulario<br>- resultados<br>- perfil visual</p>
+                    <p>+ enviar frase<br>+ renderizar analisis</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel explanation">
+            <h2>Explicacion del diagrama</h2>
+            <p>
+                Esta version estatica conserva la logica de la aplicacion original en Django, pero la ejecuta directamente en el navegador con JavaScript. El usuario escribe una frase libre en el formulario y el controlador JS interpreta palabras equivalentes, normaliza el texto y construye una secuencia de observaciones internas. Despues, el Modelo Oculto de Markov calcula la ruta de estados ocultos mas probable usando Viterbi, obtiene la probabilidad del camino y estima la probabilidad general de cada estado para el mensaje completo.
+            </p>
+            <p>
+                La app tambien realiza una segmentacion conductual del texto con reglas transparentes. Esta salida muestra perfil, nivel de riesgo y factores como empatia, hostilidad y altruismo. Finalmente, la interfaz presenta los resultados en tarjetas visuales para que el analisis sea claro y facil de revisar.
+            </p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
